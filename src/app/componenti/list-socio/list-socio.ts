@@ -13,6 +13,7 @@ import { SceltaUpdate } from '../../dialogs/scelta-update/scelta-update';
 import { SocioUpdate } from '../../dialogs/socio-update/socio-update';
 import {MatDividerModule} from '@angular/material/divider';
 import { AuthService } from '../../auth/auth-service';
+import { Certificato } from '../../dialogs/certificato/certificato';
 
 @Component({
   imports: [MatCardModule, MatButtonModule, MatLabel, MatFormFieldModule, MatSelectModule, 
@@ -48,7 +49,7 @@ export class ListSocio implements OnInit{
   }
 
   onSocioSelected(row:any){
-    if (this.auth.isLogged()){
+    if (this.auth.grant().isLogged){
       console.log(row);
       let dialogRef = this.util.openDialog(SceltaUpdate, null, {
         width: '400px',
@@ -60,6 +61,7 @@ export class ListSocio implements OnInit{
         .subscribe(r => {
           console.log(r);
           if (r === 'update') this.eseguoUpdate(row)
+          if (r === 'certificato') this.eseguoCertificato(row)  
         })
 
     }
@@ -78,7 +80,18 @@ export class ListSocio implements OnInit{
       }
     )
   }
-
+  eseguoCertificato(row:any){
+    let dialogRef = this.util.openDialog(Certificato,
+      {
+        socio:row
+      },{
+        width: '800px',
+        maxWidth: '90vw',
+        height: 'auto',
+        maxHeight: '100vw'
+      }
+    )
+  }
   newSocio(){
   let dialogRef = this.util.openDialog(SocioUpdate,
       {
