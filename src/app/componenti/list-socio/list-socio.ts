@@ -14,6 +14,7 @@ import { SocioUpdate } from '../../dialogs/socio-update/socio-update';
 import {MatDividerModule} from '@angular/material/divider';
 import { AuthService } from '../../auth/auth-service';
 import { Certificato } from '../../dialogs/certificato/certificato';
+import { Abbonamento } from '../../dialogs/abbonamento/abbonamento';
 
 @Component({
   imports: [MatCardModule, MatButtonModule, MatLabel, MatFormFieldModule, MatSelectModule, 
@@ -60,15 +61,16 @@ export class ListSocio implements OnInit{
       dialogRef.afterClosed()
         .subscribe(r => {
           console.log(r);
-          if (r === 'update') this.eseguoUpdate(row)
-          if (r === 'certificato') this.eseguoCertificato(row)  
+          if (r === 'update') this.eseguoUpdate(row);
+          if (r === 'certificato') this.eseguoCertificato(row);
+          if (r === 'abbonamento') this.eseguoAbbonamento(row);      
         })
 
     }
 
   }
   eseguoUpdate(row:any){
-    let dialogRef = this.util.openDialog(SocioUpdate,
+    this.util.openDialog(SocioUpdate,
       {
         mode:'U',
         socio:row
@@ -81,7 +83,19 @@ export class ListSocio implements OnInit{
     )
   }
   eseguoCertificato(row:any){
-    let dialogRef = this.util.openDialog(Certificato,
+    this.util.openDialog(Certificato,
+      {
+        socio:row
+      },{
+        width: '800px',
+        maxWidth: '90vw',
+        height: 'auto',
+        maxHeight: '100vw'
+      }
+    )
+  }
+  eseguoAbbonamento(row:any){
+    this.util.openDialog(Abbonamento,
       {
         socio:row
       },{

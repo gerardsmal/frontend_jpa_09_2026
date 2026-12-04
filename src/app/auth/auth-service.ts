@@ -49,7 +49,7 @@ export class AuthService {
     resetAll(): void {
         localStorage.removeItem("isLogged");
         localStorage.removeItem("isAdmin");
-          this.grant.set({
+        this.grant.set({
             isAdmin: false,
             isLogged: false
         });

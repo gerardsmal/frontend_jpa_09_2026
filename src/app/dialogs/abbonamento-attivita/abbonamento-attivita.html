@@ -1,0 +1,22 @@
+<div class="containerdialog-container">
+    <button mat-icon-button mat-dialog-close class="dialog-close-btn">
+        <mat-icon>close</mat-icon>
+    </button>
+    <h2 mat-dialog-title class="dialog-title">Aggiungere attivita</h2>
+    <mat-dialog-content>
+     <form #attivForm="ngForm" (ngSubmit)="onSubmit(attivForm)">
+            <mat-form-field>
+                <mat-label>Attivita disponinile</mat-label>
+                <mat-select name="attivita" ngModel>
+                @for (att of attivitaList(); track att.id){
+                    <mat-option value="{{att.id}}">{{att.descrizione}}</mat-option>
+                }    
+                </mat-select>
+            </mat-form-field>
+            <div class="button-group">
+                <button mat-raised-button color="primary" type="submit" >Add attivita</button>
+            </div>
+
+        </form>
+    </mat-dialog-content>
+</div>

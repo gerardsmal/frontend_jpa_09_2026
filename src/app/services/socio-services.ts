@@ -22,6 +22,10 @@ export class SocioServices {
                 })
             })
     }
+    getById(id:number){
+        let params = new HttpParams().set('id', id);
+        return this.http.get(this.url + "getById", {params});
+    }
 
     create(body:{}){
         return this.http.post(this.url + "create", body)

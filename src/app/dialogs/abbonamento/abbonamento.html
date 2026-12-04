@@ -1,0 +1,39 @@
+<div class="containerdialog-container">
+    <button mat-icon-button mat-dialog-close class="dialog-close-btn">
+        <mat-icon>close</mat-icon>
+    </button>
+    <h2 mat-dialog-title class="dialog-title">Gestione abbonamento</h2>
+    <div align="center">
+        <button mat-raised-button color="primary" (click)="newAbbonamento()">Nuovo abbonamento</button>
+    </div>
+    <mat-dialog-content>
+        <table class="table table-secondary mt-2">
+            <thead>
+				<tr align="center">
+					<th>Data inscrizione</th>
+					<th>Durata abbonamento</th>
+					<th>Attivita</th>				
+				</tr>
+			</thead>
+            <tbody>
+                 @for (abb of socio()?.abbonamento; track abb.id){
+                    <tr>
+                        <td align="center">{{abb.dataAbbonamento | date: 'd/MM/yyyy'}}</td>
+                        <td align="center">{{abb.durataAbbonamento}} mesi</td>
+                        <td>
+                            @for (att of abb.attivita; track att.id){
+                                  <li>
+                                    <span>{{att.descrizione}} + {{att.prezzo}}</span>
+                                  </li>  
+                            }
+                                <div align="center">
+                                    <button mat-raised-button class='mt-2' color="primary" 
+                                    (click)="nuovaAttivita(abb)">Nuova attivita</button>
+                                </div>
+                        </td>
+                    </tr>
+                 }
+            </tbody>	
+        </table>
+    </mat-dialog-content>
+</div>
